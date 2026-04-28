@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary-gradient-start: #6E6AA8;
+  --color-primary-gradient-end: #8E8AC6;
+  
+  --radius-card: 2rem; /* 32px */
+  --radius-button: 1.5rem; /* 24px */
+}
+
+@utility bg-app-primary {
+  background: linear-gradient(135deg, var(--color-primary-gradient-start), var(--color-primary-gradient-end));
+}
+
+@utility shadow-app {
+  box-shadow: 0 10px 30px -5px rgba(110, 106, 168, 0.15);
+}
+
+:root {
+  font-family: var(--font-sans);
+}
+
+html, body {
+  @apply bg-white text-gray-900 overflow-x-hidden;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
+}
+
+.iphone-16-frame {
+  max-width: 393px;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+@media (max-width: 450px) {
+  .iphone-16-frame {
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+  }
+}
+
+.iphone-16-frame::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom shadow for cards to match Figma */
+.card-shadow {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.input-soft {
+  @apply w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6E6AA8]/20 focus:border-[#6E6AA8] transition-all;
+}
+
+.btn-primary {
+  @apply w-full bg-[#6E6AA8] text-white py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-[#8E8AC6] transition-colors shadow-sm cursor-pointer;
+}
+
+.btn-outline {
+  @apply w-full bg-white text-gray-700 py-3.5 rounded-xl font-semibold border border-gray-200 flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors shadow-sm cursor-pointer;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Penfield Psychiatry Portal",
+  "description": "A secure patient portal for Penfield Psychiatry, featuring appointment booking, messaging, and medical record access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

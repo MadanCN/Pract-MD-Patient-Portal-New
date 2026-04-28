@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account metadata",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "activeProfileId": { "type": "string" },
+        "hasSeenWelcome": { "type": "boolean" },
+        "onboardingStep": { "type": "number" }
+      },
+      "required": ["uid", "email", "activeProfileId"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "User or dependent profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "dob": { "type": "string", "format": "date" },
+        "type": { "type": "string", "enum": ["myself", "dependent"] },
+        "relationship": { "type": "string" },
+        "needs": { "type": "array", "items": { "type": "string" } },
+        "location": { "type": "string" },
+        "mobile": { "type": "string" }
+      },
+      "required": ["id", "firstName", "lastName", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User account documents"
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": "Profile",
+      "description": "Profiles associated with a user"
+    }
+  }
+}
